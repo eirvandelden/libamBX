@@ -80,7 +80,7 @@ Delete the workflow file, set `allow_auto_merge: false`, run `gh pr merge --disa
 ### Decisions (2026-12-29)
 
 - 2026-12-29: Etienne chose to enrol the fork `eirvandelden/libamBX`. Required checks for the later settings change: `test` and `rubocop`. The workflow PR comes first; the settings payload is shown and approved after it merges.
-- 2026-12-29: Etienne chose to carry a `bundle update rack` commit (3.2.8 to 3.2.9) in this PR, so `bundler-audit` passes. This adds `Gemfile.lock` to Files.
+- 2026-12-29: Etienne chose to carry a `bundle update rack` commit (3.2.8 to 3.2.9) in this PR, so `bundler-audit` passes. The lock change sits outside the reference Files list.
 - The later settings payload also sets `allow_squash_merge: true`, because the workflow merges with `--squash`; it stays unapplied until Etienne approves the payload.
 - Between the workflow merge and the settings change, a patch or minor bundler PR shows a red "Dependabot auto-merge" check, because the repository refuses auto-merge. Apply the settings soon after the merge.
 - The workflow compares `package-ecosystem` with `github_actions`, the value `fetch-metadata` reports for the `github-actions` key of `dependabot.yml`.
