@@ -48,6 +48,7 @@ Settings, after the workflow PR merges and Etienne approves the exact `gh api` p
 ## Files
 
 - `.github/workflows/dependabot-auto-merge.yml` (new).
+- `Gemfile.lock` (rack 3.2.9, per Decisions).
 - No change to `dependabot.yml`.
 
 ## Proof
@@ -76,6 +77,11 @@ Delete the workflow file, set `allow_auto_merge: false`, run `gh pr merge --disa
 - GitHub settings, read-only preflight on 2026-12-29: `allow_squash_merge: false`, `allow_auto_merge: false`, no branch protection on `main`, no rulesets. So the repository has no required status check and is not enrolled until Etienne answers.
 - The repository is a fork of `theimpossibleastronaut/combustd`; the campaign scope drops forks unless Etienne says otherwise.
 - Dependencies to report: none match `0.x`, `rails` or `ruby`; the Gemfile holds `ruby-vips`, `brakeman`, `bundler-audit`, `minitest`, `rake` and `rubocop-eirvandelden`.
+
+## Decisions
+
+- 2026-12-29: Etienne chose to enrol the fork `eirvandelden/libamBX`. Required checks for the later settings change: `test` and `rubocop`. The workflow PR comes first; the settings payload is shown and approved after it merges.
+- 2026-12-29: Etienne chose to carry a `bundle update rack` commit (3.2.8 to 3.2.9) in this PR, so `bundler-audit` passes. This adds `Gemfile.lock` to Files.
 
 ## Critique
 
