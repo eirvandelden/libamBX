@@ -48,7 +48,6 @@ Settings, after the workflow PR merges and Etienne approves the exact `gh api` p
 ## Files
 
 - `.github/workflows/dependabot-auto-merge.yml` (new).
-- `Gemfile.lock` (rack 3.2.9, per Decisions).
 - No change to `dependabot.yml`.
 
 ## Proof
@@ -78,10 +77,15 @@ Delete the workflow file, set `allow_auto_merge: false`, run `gh pr merge --disa
 - The repository is a fork of `theimpossibleastronaut/combustd`; the campaign scope drops forks unless Etienne says otherwise.
 - Dependencies to report: none match `0.x`, `rails` or `ruby`; the Gemfile holds `ruby-vips`, `brakeman`, `bundler-audit`, `minitest`, `rake` and `rubocop-eirvandelden`.
 
-## Decisions
+### Decisions (2026-12-29)
 
 - 2026-12-29: Etienne chose to enrol the fork `eirvandelden/libamBX`. Required checks for the later settings change: `test` and `rubocop`. The workflow PR comes first; the settings payload is shown and approved after it merges.
 - 2026-12-29: Etienne chose to carry a `bundle update rack` commit (3.2.8 to 3.2.9) in this PR, so `bundler-audit` passes. This adds `Gemfile.lock` to Files.
+- The later settings payload also sets `allow_squash_merge: true`, because the workflow merges with `--squash`; it stays unapplied until Etienne approves the payload.
+- Between the workflow merge and the settings change, a patch or minor bundler PR shows a red "Dependabot auto-merge" check, because the repository refuses auto-merge. Apply the settings soon after the merge.
+- The workflow compares `package-ecosystem` with `github_actions`, the value `fetch-metadata` reports for the `github-actions` key of `dependabot.yml`.
+- A merge that `GITHUB_TOKEN` enables does not trigger other workflows, so `push: main` runs of `test` and `rubocop` do not run after an auto-merged bump. The PR checks gate the merge.
+- `Gemfile.lock` is also in scope (rack 3.2.9), per the second decision.
 
 ## Critique
 
